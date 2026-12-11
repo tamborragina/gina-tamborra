@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gina Tamborra — artista visiva. Performance, installazione, ricerca tessile e pratiche partecipative.">
+  <meta name="theme-color" content="#eeeae2">
+  <title>Gina Tamborra — Visual Artist</title>
+  <style>
+    :root{
+      --paper:#eeeae2; --cream:#f7f5ef; --warm:#d8d2c8; --ink:#242321;
+      --muted:#77736d; --brick:#9b4436; --line:rgba(36,35,33,.2);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1440px, calc(100% - 9vw));margin:auto}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;padding:28px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+    .navlinks{display:flex;gap:clamp(16px,3vw,42px);align-items:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+    .navlinks a{transition:color .2s}
+    .navlinks a:hover,.text-link:hover{color:var(--brick)}
+    .lang{border:1px solid var(--line);background:transparent;padding:8px 11px;font-size:10px;letter-spacing:.12em;cursor:pointer}
+    .hero{min-height:94svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:130px 0 70px;gap:5vw}
+    .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    h1{font:normal clamp(54px,8.7vw,132px)/.92 var(--serif);letter-spacing:-.055em;margin:28px 0 30px;max-width:760px}
+    .hero-copy{font:normal clamp(16px,1.55vw,21px)/1.55 var(--serif);max-width:470px;color:#4f4b45}
+    .hero-meta{margin-top:42px;display:flex;gap:22px;align-items:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+    .text-link{color:var(--brick);border-bottom:1px solid currentColor;padding-bottom:5px}
+    .hero-art{height:min(68vh,680px);min-height:390px;position:relative;overflow:hidden;background:var(--warm)}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;inset:0}
+    .hero-art:before{
+      background:
+       radial-gradient(ellipse at 68% 28%,rgba(255,255,255,.82),transparent 30%),
+       radial-gradient(ellipse at 25% 80%,rgba(155,68,54,.22),transparent 34%),
+       linear-gradient(132deg,rgba(255,255,255,.6),transparent 48%,rgba(60,77,76,.17));
+      mix-blend-mode:screen
+    }
+    .fabric{position:absolute;width:78%;height:130%;left:10%;top:-12%;transform:rotate(18deg);
+      background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.78) 22%,rgba(180,190,185,.38) 46%,rgba(255,255,255,.82) 70%,rgba(155,68,54,.12));
+      border-radius:48% 52% 38% 62%;filter:blur(.3px);box-shadow:25px 20px 70px rgba(40,40,38,.12)}
+    .fabric:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(102deg,transparent 0 18px,rgba(255,255,255,.24) 19px,transparent 22px)}
+    .hero-art .art-note{position:absolute;bottom:18px;left:20px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#55514a}
+    section{padding:clamp(78px,11vw,150px) 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:42px}
+    h2{font:normal clamp(42px,6vw,82px)/.95 var(--serif);letter-spacing:-.045em;margin:12px 0 0}
+    .section-intro{max-width:310px;font:normal 16px/1.5 var(--serif);color:var(--muted)}
+    .works{background:var(--cream)}
+    .project-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:54px 22px}
+    .project{grid-column:span 6;min-width:0}
+    .project:nth-child(3n+2){grid-column:2 / span 5;margin-top:55px}
+    .project:nth-child(3n){grid-column:8 / span 5;margin-top:-30px}
+    .project-image{position:relative;overflow:hidden;background:#d8d4cb;aspect-ratio:4/5}
+    .project:nth-child(2) .project-image{aspect-ratio:5/4}
+    .project:nth-child(3) .project-image{aspect-ratio:4/5}
+    .project:nth-child(4) .project-image{aspect-ratio:5/4}
+    .project-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .project:hover .project-image img{transform:scale(1.035)}
+    .placeholder{width:100%;height:100%;display:grid;place-items:center;position:absolute;inset:0;color:rgba(36,35,33,.55);font:italic 24px var(--serif);text-align:center;padding:20px}
+    .p1{background:linear-gradient(145deg,#b6b5ad,#e8e4da 48%,#8d9b98)}
+    .p2{background:radial-gradient(ellipse at 50% 30%,#e9e4da 0 12%,transparent 13%),linear-gradient(130deg,#a4aaa4,#dedbd2 48%,#a36b60)}
+    .p3{background:linear-gradient(30deg,#b7b0a5,#eeeae2 40%,#8f9994)}
+    .p4{background:radial-gradient(ellipse at 70% 60%,#f8f6f0,transparent 34%),linear-gradient(135deg,#9b4436,#d5c9bb 55%,#6f7773)}
+    .project-info{display:flex;justify-content:space-between;gap:20px;padding-top:15px;align-items:baseline}
+    .project-title{font:normal 23px var(--serif)}
+    .project-year{font-size:10px;letter-spacing:.13em;color:var(--muted)}
+    .project-type{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+    .about{display:grid;grid-template-columns:1fr 1.1fr;gap:10vw;align-items:start}
+    .about-mark{font:normal clamp(70px,13vw,180px)/.8 var(--serif);color:var(--brick);letter-spacing:-.08em}
+    .about-text{font:normal clamp(22px,2.4vw,34px)/1.35 var(--serif);max-width:720px}
+    .about-small{font-size:13px;line-height:1.8;color:var(--muted);max-width:560px;margin-top:30px}
+    .statement{background:#292825;color:var(--cream)}
+    .statement .eyebrow{color:#b9b2a7}
+    .statement blockquote{font:normal clamp(30px,5vw,66px)/1.16 var(--serif);letter-spacing:-.025em;margin:42px 0 0;max-width:1050px}
+    .statement blockquote span{color:#c77a69}
+    .cv{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+    .cv-list{border-top:1px solid var(--line);margin-top:24px}
+    .cv-row{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);font-size:12px}
+    .cv-row span:last-child{color:var(--muted);text-align:right}
+    .contact{background:#d9d4ca}
+    .contact-line{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+    .contact h2{max-width:700px}
+    .email{font:normal clamp(22px,3vw,38px) var(--serif);border-bottom:1px solid var(--brick);padding-bottom:8px;color:var(--brick)}
+    footer{padding:24px 0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:20px;color:var(--muted)}
+    .mobile-menu{display:none}
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 40px)}
+      header{padding:20px 0}
+      .navlinks{gap:12px;font-size:9px}
+      .navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}
+      .hero{grid-template-columns:1fr;padding-top:125px;gap:35px;min-height:auto}
+      .hero-art{height:56vh;min-height:330px}
+      .section-head{display:block}
+      .section-intro{margin-top:22px}
+      .project-grid{display:block}
+      .project{margin:0 0 42px!important}
+      .project:nth-child(even){width:88%;margin-left:auto!important}
+      .about{grid-template-columns:1fr;gap:48px}
+      .about-mark{font-size:100px}
+      .cv{grid-template-columns:1fr;gap:50px}
+      footer{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">Gina Tamborra</a>
+    <nav class="navlinks" aria-label="Navigazione principale">
+      <a href="#works" data-it="Opere" data-en="Works">Opere</a>
+      <a href="#about" data-it="Ricerca" data-en="About">Ricerca</a>
+      <a href="#cv" data-it="Percorso" data-en="CV">Percorso</a>
+      <a href="#contact" data-it="Contatti" data-en="Contact">Contatti</a>
+      <button class="lang" id="lang" type="button" aria-label="Change language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow" data-it="Artista visiva · Italia" data-en="Visual artist · Italy">Artista visiva · Italia</div>
+      <h1 data-it="Il corpo<br>è una materia<br>in divenire." data-en="The body<br>is matter<br>in becoming.">Il corpo<br>è una materia<br>in divenire.</h1>
+      <p class="hero-copy" data-it="Una ricerca tra performance, installazione e materia tessile. Il corpo come luogo di memoria, conflitto e trasformazione." data-en="A practice spanning performance, installation and textile matter. The body as a site of memory, conflict and transformation.">Una ricerca tra performance, installazione e materia tessile. Il corpo come luogo di memoria, conflitto e trasformazione.</p>
+      <div class="hero-meta"><a class="text-link" href="#works" data-it="Esplora i progetti" data-en="Explore the work">Esplora i progetti</a><span>↓</span></div>
+    </div>
+    <div class="hero-art" role="img" aria-label="Composizione astratta di tessuto chiaro e riflessi">
+      <div class="fabric"></div>
+      <div class="art-note">Materia · pelle · riflesso</div>
+    </div>
+  </div>
+
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow" data-it="Una selezione" data-en="A selection">Una selezione</div><h2 data-it="Opere" data-en="Selected works">Opere</h2></div>
+        <p class="section-intro" data-it="Progetti, azioni e installazioni. Ogni lavoro apre una diversa possibilità di attraversare il corpo e la materia." data-en="Projects, actions and installations. Each work opens a different way of moving through body and matter.">Progetti, azioni e installazioni. Ogni lavoro apre una diversa possibilità di attraversare il corpo e la materia.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <a class="project-image p1" href="#contact" aria-label="Aggiungi documentazione di Ventiquattromila baci"><div class="placeholder">Inserisci qui<br>la fotografia dell'opera</div></a>
+          <div class="project-info"><div class="project-title">Ventiquattromila baci</div><div class="project-year">2023</div></div>
+          <div class="project-type" data-it="Performance · Tessuto" data-en="Performance · Textile">Performance · Tessuto</div>
+        </article>
+        <article class="project">
+          <a class="project-image p2" href="#contact" aria-label="Aggiungi documentazione di Touch a color"><div class="placeholder">Inserisci qui<br>la fotografia dell'opera</div></a>
+          <div class="project-info"><div class="project-title">Touch a color</div><div class="project-year">2024</div></div>
+          <div class="project-type" data-it="Esperienza · Ceramica" data-en="Experience · Ceramic">Esperienza · Ceramica</div>
+        </article>
+        <article class="project">
+          <a class="project-image p3" href="#contact" aria-label="Aggiungi documentazione di Anatomia ostile"><div class="placeholder">Inserisci qui<br>la fotografia dell'opera</div></a>
+          <div class="project-info"><div class="project-title">Anatomia ostile</div><div class="project-year">2025</div></div>
+          <div class="project-type" data-it="Installazione · Suono" data-en="Installation · Sound">Installazione · Suono</div>
+        </article>
+        <article class="project">
+          <a class="project-image p4" href="#contact" aria-label="Aggiungi documentazione di Aqua Mater"><div class="placeholder">Inserisci qui<br>la fotografia dell'opera</div></a>
+          <div class="project-info"><div class="project-title">Aqua Mater</div><div class="project-year">2025</div></div>
+          <div class="project-type" data-it="Installazione · Acqua" data-en="Installation · Water">Installazione · Acqua</div>
+        </article>
+      </div>
+      <p class="eyebrow" style="margin-top:45px" data-it="Selezione provvisoria · sostituisci le immagini e completa le schede progetto" data-en="Draft selection · replace images and complete project descriptions">Selezione provvisoria · sostituisci le immagini e completa le schede progetto</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div><div class="eyebrow" data-it="Pratica artistica" data-en="Artistic practice">Pratica artistica</div><div class="about-mark">G.T.</div></div>
+      <div>
+        <p class="about-text" data-it="Il corpo è il luogo in cui si depositano norme, memorie e possibilità di resistenza. Attraverso tessuti, gesti, installazioni e pratiche partecipative, la ricerca indaga la relazione tra identità, vulnerabilità e trasformazione." data-en="The body is where norms, memories and possibilities of resistance take shape. Through textiles, gestures, installations and participatory practices, this work investigates identity, vulnerability and transformation.">Il corpo è il luogo in cui si depositano norme, memorie e possibilità di resistenza. Attraverso tessuti, gesti, installazioni e pratiche partecipative, la ricerca indaga la relazione tra identità, vulnerabilità e trasformazione.</p>
+        <p class="about-small" data-it="La materia tessile diventa una seconda pelle: protegge, espone, trattiene e rende visibile ciò che spesso resta inespresso. La pratica si sviluppa tra performance, installazione, scrittura e laboratori, con attenzione ai temi del benessere psicofisico e della rappresentazione del corpo." data-en="Textile matter becomes a second skin: it protects, exposes, holds and makes visible what often remains unspoken. The practice moves across performance, installation, writing and workshops, with attention to psychological well-being and the representation of the body.">La materia tessile diventa una seconda pelle: protegge, espone, trattiene e rende visibile ciò che spesso resta inespresso. La pratica si sviluppa tra performance, installazione, scrittura e laboratori, con attenzione ai temi del benessere psicofisico e della rappresentazione del corpo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <div class="eyebrow" data-it="Una domanda aperta" data-en="An open question">Una domanda aperta</div>
+      <blockquote data-it="Che cosa può diventare il corpo quando smette di essere soltanto un'immagine da guardare e torna a essere <span>un luogo da abitare</span>?" data-en="What can the body become when it is no longer merely an image to be looked at, but returns to being <span>a place to inhabit</span>?">Che cosa può diventare il corpo quando smette di essere soltanto un'immagine da guardare e torna a essere <span>un luogo da abitare</span>?</blockquote>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="wrap cv">
+      <div>
+        <div class="eyebrow" data-it="Profilo" data-en="Profile">Profilo</div>
+        <h2 data-it="Percorso" data-en="Background">Percorso</h2>
+        <p class="about-small" data-it="Gina Tamborra è un'artista visiva e performer. La sua ricerca si sviluppa attraverso linguaggi differenti, con particolare attenzione al corpo, alla materia tessile e alle pratiche relazionali." data-en="Gina Tamborra is a visual artist and performer. Her practice develops through different media, with a particular focus on the body, textile matter and relational practices.">Gina Tamborra è un'artista visiva e performer. La sua ricerca si sviluppa attraverso linguaggi differenti, con particolare attenzione al corpo, alla materia tessile e alle pratiche relazionali.</p>
+        <p class="about-small"><a class="text-link" href="assets/Gina-Tamborra-CV.pdf" download data-it="Scarica il CV (aggiungi il PDF)" data-en="Download CV (add your PDF)">Scarica il CV (aggiungi il PDF)</a></p>
+      </div>
+      <div>
+        <div class="eyebrow" data-it="Selezione" data-en="Selected milestones">Selezione</div>
+        <div class="cv-list">
+          <div class="cv-row"><span>Accademia di Belle Arti di Bari</span><span>Formazione</span></div>
+          <div class="cv-row"><span>Siena Art Institute</span><span>Scholarship</span></div>
+          <div class="cv-row"><span>Mostre e progetti collettivi</span><span>2023—2026</span></div>
+          <div class="cv-row"><span>Residenze artistiche</span><span>2026—</span></div>
+        </div>
+        <p class="about-small" data-it="Aggiorna questa sezione con date, luoghi, titoli e riconoscimenti verificati. Per il CV completo usa il PDF." data-en="Update this section with verified dates, venues, titles and awards. Use the PDF for the complete CV.">Aggiorna questa sezione con date, luoghi, titoli e riconoscimenti verificati. Per il CV completo usa il PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-line">
+      <div><div class="eyebrow" data-it="Per collaborazioni, mostre e progetti" data-en="For collaborations, exhibitions and projects">Per collaborazioni, mostre e progetti</div><h2 data-it="Apriamo<br>una conversazione." data-en="Let's start<br>a conversation.">Apriamo<br>una conversazione.</h2></div>
+      <a class="email" href="mailto:inserisci-la-tua-email@example.com">Scrivimi ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Gina Tamborra</span><span>Visual artist · Italy</span><a href="#home">Torna all'inizio ↑</a></footer>
+<script>
+  const langButton = document.getElementById('lang');
+  let currentLang = 'it';
+  function setLanguage(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-it][data-en]').forEach(el => {
+      el.innerHTML = el.dataset[lang];
+    });
+    langButton.textContent = lang === 'it' ? 'EN' : 'IT';
+  }
+  langButton.addEventListener('click', () => setLanguage(currentLang === 'it' ? 'en' : 'it'));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
